@@ -1,43 +1,66 @@
-<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Szkic DIY</title>
+<!doctype html><html lang="pl"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Szkic DIY — Lampka biurkowa</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:540px;padding:20px;background:#f6f5ee;color:#171715;font:16px Helvetica,Arial,sans-serif}header,footer,article,label{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid;padding:14px 0}header{border-top:5px solid;font-weight:bold;font-size:21px;letter-spacing:-1px}small,footer,output{font:12px monospace;letter-spacing:.04em}i{display:inline-block;background:#ff4925;width:16px;height:16px;border-radius:50%}h1{font-size:clamp(40px,11vw,62px);letter-spacing:-.065em;margin:19px 0;line-height:.98}p{line-height:1.4;margin:14px 0}button,select,input{font:600 16px Arial;color:inherit;padding:14px;background:transparent;border:1px solid;border-radius:0;width:100%;margin-bottom:8px}button{text-align:left;cursor:pointer}button:first-of-type{background:#ff4925;border-color:#ff4925}button span{float:right}figure{position:relative;margin:0;background:linear-gradient(#0001 1px,transparent 1px),linear-gradient(90deg,#0001 1px,transparent 1px);background-size:24px 24px;outline:1px solid #0003}svg,img{width:100%;display:block}figure>svg:first-child{max-height:39svh}figure>svg:last-child{position:absolute;inset:0;height:100%;touch-action:manipulation}label input{width:100px;margin:0}input[type=range]{accent-color:#f43d16;padding:0;min-height:36px}a{color:inherit}article{line-height:1.45}footer{margin-top:20px}button:disabled{opacity:.5}
-</style>
-<header><div><i></i> Szkic DIY</div><small id="step"></small></header>
-<main></main><footer>DEMO / 01 <a href="./">Nowy skan ↗</a></footer>
-<input hidden id="cam" type="file" accept="image/*" capture="environment"><input hidden id="file" type="file" accept="image/*">
+*{box-sizing:border-box}body{margin:0;background:#cccac3;color:#171715;font:16px/1.3 "Helvetica Neue",Arial,sans-serif}main{--red:#ff4921;background:#f6f5ee;margin:auto;max-width:480px;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:12px 5% max(14px,env(safe-area-inset-bottom));padding-inline:min(5vw,24px);gap:12px}
+header,footer,.row,button{display:flex;align-items:center;justify-content:space-between;gap:8px}header{border-bottom:2px solid;padding-bottom:10px;font-size:24px;letter-spacing:-1.3px;font-weight:800}small,footer,.tag{font:bold 11px/1.3 Menlo,monospace;text-transform:uppercase;letter-spacing:.04em}
+b.mark{display:inline-block;width:21px;height:21px;background:repeating-linear-gradient(120deg,var(--red) 0 5px,transparent 5px 7px);vertical-align:-1px;margin-right:6px}
+h1,h2,p{margin:0}h1{font-size:clamp(38px,12vw,58px);letter-spacing:-.065em;line-height:.96}h2{font-size:25px;letter-spacing:-1px}p{font-size:15px;max-width:42ch}button,input{font:inherit;color:inherit;border:1px solid;border-radius:0;background:none;min-height:48px;padding:10px 12px;min-width:0}button{cursor:pointer;font-weight:700;letter-spacing:-.03em;width:100%;text-align:left}button:active{opacity:.68}button:focus-visible,input:focus-visible{outline:3px solid #1854d5}.hot{background:var(--red);border-color:var(--red)}.black{background:#171715;color:white}.link{border:0;padding:0;width:auto}.actions{display:grid;gap:8px;margin-top:auto}.actions button{font-size:19px;min-height:54px}.actions .link{font-size:16px;min-height:44px;width:100%;border-bottom:1px solid}
+.stage{position:relative;display:grid;place-items:center;flex:1;min-height:230px;background:linear-gradient(#19190010 1px,transparent 1px),linear-gradient(90deg,#19190010 1px,transparent 1px);background-size:24px 24px;isolation:isolate}.stage svg,.stage img{position:absolute;width:100%;height:100%;object-fit:contain}.stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(black,black) top left,linear-gradient(black,black) top right,linear-gradient(black,black) bottom left,linear-gradient(black,black) bottom right;background-size:17px 2px;background-repeat:no-repeat}.stage:before{content:"";position:absolute;inset:0;border-inline:2px solid;mask:linear-gradient(black 17px,transparent 17px calc(100% - 17px),black calc(100% - 17px));z-index:2;pointer-events:none}
+.tag{position:absolute;left:8px;top:8px;background:#171715;color:white;padding:5px}.dot{display:inline-block;background:var(--red);width:9px;height:9px;border-radius:50%}footer{margin-top:-5px}.field{display:flex;align-items:center;gap:8px;font-weight:bold}.field input{width:90px;background:white;font-size:19px}.field button{margin-left:auto}.err{color:#a32200;font-weight:bold}.err:empty{display:none}.parts{display:grid}.parts button{border:0;border-top:1px solid;padding-inline:0}.parts span{margin-right:auto}.parts button{font-size:clamp(14px,4vw,16px);gap:5px}.result{border-block:1px solid;padding:12px 0;display:grid;gap:8px}.result strong{font-size:22px;letter-spacing:-.04em}.ok{background:#171715;color:white;padding:9px}.no{background:var(--red);padding:9px}.measure{touch-action:none;cursor:crosshair}.measure svg:last-child{pointer-events:none}
+@media(max-height:700px){main{gap:8px;padding-block:8px}h1{font-size:36px}.stage{min-height:174px}.actions button{min-height:48px}header{padding-bottom:5px}p{font-size:14px}}
+.shop{display:flex;justify-content:space-between;align-items:center;background:var(--red);color:#171715;text-decoration:none;padding:15px;font-weight:bold;min-height:50px}.shop:focus-visible{outline:3px solid blue}</style>
+<main></main><input hidden type=file accept="image/*" capture=environment id=cam><input hidden type=file accept="image/*" id=file>
 <script>
-const $=q=>document.querySelector(q),main=$('main')
-const lamp='<svg viewBox="0 0 360 270" fill="none" stroke="#181816" stroke-width="2"><circle cx="238" cy="104" r="65" fill="#ff4925" stroke="none"/><path d="M75 231h122l9 12H66z M130 231L66 130 188 42l8 10-112 83 61 96z M86 143l42 65M92 150l17-4-10 14 17-3-10 14 17-4-10 14 17-4-10 15 M195 48l19 14"/><g fill="#f6f5ee"><circle cx="76" cy="132" r="10"/><circle cx="191" cy="47" r="8"/><circle cx="138" cy="227" r="8"/><g transform="rotate(-35 238 104)"><circle cx="238" cy="130" r="21"/><path d="M178 130l33-67h54l33 67z"/><path d="M185 123h106M225 63V45h26v18"/></g></g><path stroke-width="1" stroke-dasharray="4 4" d="M40 243h270M76 45v174M139 60v195"/><text x="17" y="26" stroke="none" fill="black" font-family="monospace">FIG. 01</text></svg>'
-let src='',points=[],scale,part=0,size=15,tol=10
-const data=[['Klosz',15,['Misa stalowa',18],['Durszlak',22],['Lejek metalowy',15]],['Podstawa',17,['Odważnik talerzowy',16],['Tarcza żeliwna',20]],['Ramię',19,['Wysięgnik mikrofonowy',25],['Listwa aluminiowa',20]],['Sprężyna',6,['Sprężyna naciągowa',7],['Sprężyna do klamki',5]]]
-function page(n,title,body){$('#step').textContent='0'+n+' / 03';main.innerHTML='<h1>'+title+'</h1>'+body;scrollTo(0,0)}
-function start(){page(1,'Zeskanuj szkic','<figure>'+lamp+'<svg></svg></figure><p>Znajdź przedmioty, z których możesz zbudować swój projekt.</p><button onclick="$(\'#cam\').click()">Zrób zdjęcie <span>＋</span></button><button onclick="$(\'#file\').click()">Dodaj z galerii <span>↑</span></button><button onclick="results()">Wypróbuj przykład lampy <span>→</span></button><small>Zdjęcie zostaje na urządzeniu.</small>')}
-for(const input of document.querySelectorAll('[type=file]'))input.onchange=()=>{if(!input.files.length)return;src=URL.createObjectURL(input.files[0]);let im=new Image;im.onload=()=>measure(true);im.onerror=()=>alert('Nie można otworzyć zdjęcia. Spróbuj JPEG lub PNG.');im.src=src;input.value=''}
-function measure(ref){
-points=[]
-page(2,ref?'Ustal skalę':'Zmierz część','<p>Dotknij obu końców '+(ref?'odcinka o znanej długości.':'mierzonej części. Trzecie dotknięcie rozpoczyna pomiar od nowa.')+'</p><figure><img alt="Twój szkic" src="'+src+'"><svg></svg></figure><p id="info">0 / 2 punkty</p>'+(ref?'<label>Długość (cm)<input id="cm" type="number" min=".01" step="any" value="15"></label>':options())+'<button disabled id="next">'+(ref?'Zatwierdź skalę':'Pokaż inspiracje')+' →</button><button onclick="'+(ref?'start()':'measure(true)')+'">← Wróć</button>')
-let svg=$('svg'),dist
-svg.onclick=e=>{
-let b=svg.getBoundingClientRect()
-if(points.length===2)points=[]
-points.push([(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height])
-let [a,c]=points,xy=([x,y])=>[x*100+'%',y*100+'%']
-svg.innerHTML=(c?'<line x1="'+xy(a)[0]+'" y1="'+xy(a)[1]+'" x2="'+xy(c)[0]+'" y2="'+xy(c)[1]+'" stroke="red" stroke-width="3"/>':'')+points.map(p=>'<circle cx="'+xy(p)[0]+'" cy="'+xy(p)[1]+'" r="7" stroke="white" fill="red"/>').join('')
-dist=c?Math.hypot(a[0]-c[0],(a[1]-c[1])*b.height/b.width):0
-$('#next').disabled=!dist
-$('#info').textContent=dist&&!ref?'Około '+(dist*scale).toFixed(1)+' cm':points.length+' / 2 punkty'
-}
-$('#next').onclick=()=>{if(ref){if(!$('#cm').value||!$('#cm').reportValidity())return;scale=+$('#cm').value/dist;measure(false)}else{size=+(scale*dist).toFixed(1);results()}}
-}
-function options(){return '<select aria-label="Część" onchange="part=+this.value">'+data.map(([name],i)=>'<option value="'+i+'" '+(i===part?'selected':'')+'>'+name+'</option>').join('')+'</select>'}
-function results(){
-page(3,'Inspiracje','<p>'+(src?'Pomiar ze zdjęcia · wybierz kategorię ręcznie.':'Lampka biurkowa · przykładowy podział na części.')+'</p>'+options()+'<label>Wymiar (cm)<input id="dim" type="number" min="0.1" step="any" value="'+size+'"></label><label>Tolerancja <output></output></label><input aria-label="Tolerancja" type="range" min="0" max="30" value="'+tol+'"><section></section><p>Przykładowe wymiary. Sprawdź szczegóły w ofertach.</p>'+(src?'<button onclick="measure(false)">Zmierz kolejną część →</button>':'<button onclick="start()">← Wróć do skanu</button>'))
-$('select').onchange=e=>{part=+e.target.value;if(!src)size=data[part][1];results()}
-$('#dim').oninput=e=>{size=+e.target.value;draw()}
-$('input[type=range]').oninput=e=>{tol=+e.target.value;draw()}
-draw()}
-function draw(){
-$('output').textContent='± '+tol+' cm'
-$('section').innerHTML=size>0?data[part].slice(2).filter(([,n])=>Math.abs(n-size)<=tol).sort((a,b)=>Math.abs(a[1]-size)-Math.abs(b[1]-size)).map(([name,n])=>'<article><div><b>'+name+'</b><br>'+n+' cm · '+(n>size?'+':'')+ +(n-size).toFixed(1)+' cm</div><a target="_blank" rel="noreferrer" href="https://www.google.com/search?q='+encodeURIComponent(name+' '+n+' cm')+'">Szukaj ↗</a></article>').join('')||'Brak przykładów. Zwiększ tolerancję.':'Podaj dodatni wymiar.'}
-start()
+const $=s=>document.querySelector(s),app=$('main'),red='#ff4921'
+const defs=`<defs><linearGradient id="steel"><stop stop-color="#232427"/><stop offset=".23" stop-color="#aaa9a1"/><stop offset=".37" stop-color="#fff"/><stop offset=".65" stop-color="#777871"/><stop offset="1" stop-color="#191918"/></linearGradient><linearGradient id="paint"><stop stop-color="#841e0d"/><stop offset=".23" stop-color="#ef3816"/><stop offset=".42" stop-color="#ff784c"/><stop offset=".64" stop-color="#ff441b"/><stop offset="1" stop-color="#b42109"/></linearGradient></defs>`
+const joint=(x,y)=>`<circle cx="${x}" cy="${y}" r="10" fill="#222"/><circle cx="${x}" cy="${y}" r="5" fill="url(#steel)"/>`
+const coil=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0v86" stroke-width="2"/>${Array.from({length:18},(_,i)=>`<ellipse cy="${10+i*3.8}" rx="5" ry="2.5" transform="rotate(-8 0 ${10+i*3.8})" fill="url(#steel)"/>`).join('')}</g>`
+const pieces=[
+`<ellipse cx="149" cy="275" rx="66" ry="13" fill="#171715"/><path d="M83 275v-6a66 13 0 0 1 132 0v6a66 13 0 0 1-132 0" fill="url(#paint)"/><ellipse cx="149" cy="269" rx="66" ry="13" fill="#ff5027"/><path d="M137 268v-21h24v21q-12 5-24 0" fill="url(#steel)"/>`,
+`<path d="M143 251L60 118 203 32l5 8L72 122l80 125zM158 245L89 131l125-76-5-8-134 81 75 123z" fill="#333"/><path d="M145 248L63 119 204 34M155 243L86 130 209 55" stroke="#aaa"/>${joint(149,248)+joint(72,122)+joint(207,44)}`,
+coil(112,216,16)+coil(126,207,16)+coil(91,113,-110),
+`<g transform="translate(207 44) rotate(-35)"><rect x="-15" y="-19" width="30" height="44" rx="5" fill="url(#steel)"/><path d="M-55 85Q-54 42-23 23V5H23V23Q54 42 55 85Z" fill="url(#paint)"/><path d="M-23 21h46M-17 11h34M-17 15h34"/><ellipse cy="85" rx="55" ry="13" fill="#fff5ce" stroke-width="3"/><path d="M-16 84q16-10 32 0a16 16 0 0 1-32 0" fill="white"/></g>`]
+function drawing(mode=0,i=0){
+let transforms=['translate(-19 67) scale(.58)','translate(12 0) scale(.53)','translate(134 7) scale(.59)','translate(132 150) scale(.52)']
+return `<svg viewBox="0 0 340 310" stroke="#171715" stroke-linejoin="round" fill="none">${defs}${mode===0?'<ellipse cx="175" cy="285" rx="94" ry="10" fill="#0002" stroke="none"/>':''}${pieces.map((p,j)=>mode===2&&j!==i?'':`<g transform="${mode===1?transforms[j]:''}">${p}</g>`).join('')}${mode===1?[[21,207],[21,47],[187,47],[187,207]].map(([x,y],j)=>`<text x="${x}" y="${y}" fill="#171715" stroke="none" font-family="monospace" font-size="16">0${j+1}</text>`).join(''):''}</svg>`}
+let photo='',pts=[],ref=0,cm=18,shade=15,part=3,tol=10,step=0
+let names=['Podstawa','Ramię','Sprężyna','Klosz'],ideas=['Odważnik','Wysięgnik mikrofonowy','Sprężyna naciągowa','Metalowa misa'],sizes=[20,45,11,18],tips=['Sprawdź masę, stabilność i otwór montażowy.','Porównaj udźwig i mocowanie przegubów.','Sprawdź siłę naciągu i rodzaj zaczepów.','Sprawdź głębokość misy i miejsce na oprawkę.']
+const btn=(t,f,c='')=>`<button class="${c}" onclick="${f}">${t}<span aria-hidden="true">↗</span></button>`,fmt=n=>Number(n.toFixed(2)).toLocaleString('pl'),error='<p role=alert class=err></p>'
+function page(n,title,body,back='home()'){
+step=n;app.innerHTML=`<header><div><b class=mark></b>Szkic DIY</div>${n?`<button class=link style="font-size:16px" onclick="${back}">← Wróć</button>`:'<small>PROTOTYP / 01</small>'}</header><small><i class=dot></i> 0${n+1} / 05　${['Skan','Skala','Model','Części','Zamienniki'][n]}</small><h1>${title}</h1>${body}`;scrollTo(0,0)}
+function home(){page(0,'Zeskanuj szkic',`<p>Zrób zdjęcie lub wybierz obraz. Zobacz, z czego możesz zbudować swój projekt.</p><div class=stage>${drawing()}<span class=tag>Przykład</span></div><footer>Lampka biurkowa<span>FIG. 01</span></footer>${error}<div class=actions>${btn('Zrób zdjęcie',"$('#cam').click()",'hot')+btn('Importuj szkic',"$('#file').click()",'black')+btn('Wypróbuj na lampce','start()','link')}</div>`)}
+for(let el of [$('#cam'),$('#file')])el.onchange=async()=>{
+let f=el.files[0];el.value='';if(!f)return
+let url=URL.createObjectURL(f),img=new Image();img.src=url
+try{await img.decode();start(url)}catch{URL.revokeObjectURL(url);home();$('.err').textContent='Nie można otworzyć obrazu. Wybierz JPG lub PNG albo skorzystaj z przykładu.'}}
+function start(url=''){if(photo)URL.revokeObjectURL(photo);photo=url;cm=18;tol=10;measure()}
+let second=false,dist=0
+function measure(next=false,keep=false){
+second=next
+if(!keep)pts=photo?[]:[[83,269],[215,269]]
+page(1,next?'Zmierz klosz':'Ustal skalę',`<p>${next?'Zaznacz średnicę klosza w tej samej płaszczyźnie co wzorzec.':'Dotknij obu końców znanego odcinka i podaj jego długość.'} ${photo?'':'Przykład z podstawą Ø18 cm.'}</p><div class="stage measure">${photo?'<img alt="Twój szkic" src="'+photo+'">':drawing()}<svg id=lines></svg></div><div class=row><small id=info></small>${btn('Od nowa','pts=[];paint()','link')}</div>${next?'':`<label class=field>Długość <input inputmode=decimal id=val value="${cm}"> cm</label>`}${error}<div class=actions>${btn(next||!photo?'Pokaż model':'Dalej','calc()','hot')}</div>`,next?'measure()':'home()')
+let box=$('.measure')
+if(photo){let im=$('img');im.onload=paint}
+box.onpointerdown=e=>{let r=box.getBoundingClientRect(),[w,h]=dims(),k=Math.min(r.width/w,r.height/h),x=(e.clientX-r.left-r.width/2)/k+w/2,y=(e.clientY-r.top-r.height/2)/k+h/2
+if(x<0||x>w||y<0||y>h){$('.err').textContent='Wskaż punkt na obrazie.';return}
+if(pts.length===2)pts=[];pts.push([x,y]);paint()}
+paint()}
+function dims(){return photo?[$('img').naturalWidth||1,$('img').naturalHeight||1]:[340,310]}
+function paint(){if(step!==1)return
+let [w,h]=dims(),s=Math.max(w,h)/340,l=$('#lines');l.setAttribute('viewBox','0 0 '+w+' '+h)
+dist=pts.length===2?Math.hypot(pts[0][0]-pts[1][0],pts[0][1]-pts[1][1]):0
+l.innerHTML=`<polyline points="${pts.join(' ')}" stroke="#0043ff" stroke-width="${3*s}"/>`+pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${8*s}" fill="#0043ff" stroke="white" stroke-width="${2*s}"/>`).join('')
+$('#info').textContent=pts.length===2?(second?'≈ '+fmt(dist*cm/ref)+' cm':'2 / 2 punkty'):'Punkty '+pts.length+' / 2';$('.err').textContent=''}
+function calc(){let msg=$('.err')
+if(dist<dims().reduce((a,b)=>Math.max(a,b))*.035){msg.textContent='Zaznacz dwa wyraźnie oddalone punkty.';return}
+if(!second){let v=Number($('#val').value.replace(',','.'));if(!(v>=.1&&v<=10000)){msg.textContent='Podaj od 0,1 do 10 000 cm.';return}cm=v;ref=dist;if(photo){measure(true);return}}
+shade=(photo?dist:110)*cm/ref;model()}
+function model(){page(2,'Lampka biurkowa',`<p>Model przykładowy. ${photo?'Zdjęcie służy wyłącznie do pomiaru.':'Skala wynika z zaznaczonego odcinka.'}</p><div class=stage>${drawing()}<span class=tag>Ø ≈ ${fmt(shade)} cm</span></div><div class=result><small>Wzorzec · wpisano ${fmt(cm)} cm</small><strong>Klosz ≈ Ø${fmt(shade)} cm</strong><p>Perspektywa i niedokładność szkicu mogą zmienić wynik.</p></div><div class=actions>${btn('Rozłóż na części','parts()','hot')+btn('Popraw skalę','measure()','link')}</div>`,'measure(!!photo,true)')}
+function parts(){page(3,'Wybierz część',`<p>Sprawdź, czym możesz ją zastąpić.</p><div class=stage>${drawing(1)}</div><div class=parts>${names.map((n,i)=>`<button onclick="compare(${i})"><small>0${i+1}</small><span>${n}</span>→ ${ideas[i]}</button>`).join('')}</div>${btn('Nowy skan','home()','link')}`,'model()')}
+const stores=["https://allegro.pl/oferta/obciazenie-zeliwne-4x5kg-20kg-hantle-sztanga-talerze-2cm-29-31mm-18650951899","https://erli.pl/produkt/uchwyt-ramie-biurkowe-do-mikrofonu-mozos-sb43,303937383","https://www.leroymerlin.pl/produkty/sprezyna-naciagowa-6-kg-1-5-x-110-mm-standers-45420025.html","https://orionagd.pl/pl/products/jadalnia/naczynia-stolowe/miski/miska-stalowa-18-cm-1-8-l-21306"],shops=['Allegro','ERLI','Leroy Merlin','Orion AGD'],products=['Zestaw 4 × 5 kg · średnica jednego talerza ok. 20 cm','Mozos SB43 · segmenty 50 i 45 cm. Porównujemy krótszy segment.','Standers · 1,5 × 110 mm','Miska stalowa · 18 × 8,5 cm, 1,8 l']
+function compare(i){part=i;let prefix=i===0||i===3?'Ø':'',target=[18,42,10,shade][i]
+page(4,ideas[i],`<p>${names[i]} · pomysł DIY</p><div class=stage style="min-height:145px"><svg viewBox="0 0 300 145" stroke="#171715" fill="url(#steel)">${defs}${['<path d="M66 70v24a84 28 0 0 0 168 0V70Z"/><ellipse cx="150" cy="70" rx="84" ry="28"/><ellipse cx="150" cy="70" rx="21" ry="8" fill="#222"/>','<path stroke-width="9" stroke="#333" d="M45 115L128 35 246 81M52 121L135 41"/>'+joint(128,35)+joint(45,115),'<g transform="translate(60 72) scale(2)">'+coil(0,0,-90)+'</g>','<path d="M48 43Q60 124 150 124T252 43Z"/><ellipse cx="150" cy="43" rx="102" ry="20" fill="#444"/><ellipse cx="150" cy="46" rx="97" ry="16"/>'][i]}</svg></div><div class=result><p>${names[i]} · ${i===3?'szacunek':'przykład'} <b>${prefix}${fmt(target)} cm</b></p><strong>${ideas[i]} ${prefix}${sizes[i]} cm</strong><label class=field>Tolerancja ± <input id=tol type=number min=0 max=100 step=any value="${tol}"> cm</label><b id=status aria-live=polite></b></div><p>${products[i]}</p><a class="shop" href="${stores[i]}" target="_blank" rel="noopener noreferrer">Zobacz w ${shops[i]} <span aria-hidden="true">↗</span></a><p>${tips[i]} Sam wymiar nie gwarantuje dopasowania.</p><div class=actions>${btn('Inne części','parts()','black')+btn('Popraw skalę','measure()','link')}</div>`,'parts()')
+let input=$('#tol'),out=$('#status')
+input.oninput=()=>{let t=input.valueAsNumber,d=sizes[i]-target,ok=Math.abs(d)<=t
+out.className=ok?'ok':'no';if(!(t>=0&&t<=100)){out.textContent='Podaj tolerancję od 0 do 100 cm.';return}tol=t;out.textContent='Różnica '+(d>0?'+':'')+fmt(d)+' cm · '+(ok?'w zakresie':'poza zakresem')+' ±'+fmt(t)+' cm'};input.oninput()}
+home()
 </script></html>
